@@ -1,7 +1,7 @@
 const std = @import("std");
 
 pub fn build(b: *std.Build) void {
-    // ============================== CONFIGURATION ================================
+    // ============================== INSTALLATION =================================
 
     const optsTarget   = b.standardTargetOptions (.{});
     const optsOptimize = b.standardOptimizeOption(.{});
@@ -27,12 +27,14 @@ pub fn build(b: *std.Build) void {
 
     // ============================== DEPENDENCIES =================================
 
+    // ================================= RUNNING ===================================
+
     const artifact_run = b.addRunArtifact(exe);
     artifact_run.addPassthruArgs();
 
     b.step("run", "Run the executable").dependOn(&artifact_run.step);
 
-    // =================================== RUN =====================================
+    // ================================= TESTING ===================================
 
     const tests = b.addTest(.{ .root_module = exe.root_module });
 

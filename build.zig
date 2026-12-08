@@ -3,24 +3,33 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     // ============================== INSTALLATION =================================
 
-    const optsTarget   = b.standardTargetOptions (.{});
-    const optsOptimize = b.standardOptimizeOption(.{});
+    const opts_target   = b.standardTargetOptions (.{});
+    const opts_optimize = b.standardOptimizeOption(.{});
 
-    const optsZON = @import("build.zig.zon");
+    const opts_zon = @import("build.zig.zon");
 
     const exe = b.addExecutable(.{
-        .name = @tagName(optsZON.name),
-        .version = std.SemanticVersion.parse(optsZON.version) catch null,
+        .name = @tagName(opts_zon.name),
+        .version = std.SemanticVersion.parse(opts_zon.version) catch null,
 
         .root_module = b.createModule(.{
             .root_source_file = b.path("main.zig"),
 
-            .target = optsTarget,
-            .optimize = optsOptimize,
+            .imports = &.{},
 
-            .strip = true,
-            .sanitize_c = .off
-        })
+            .target   = opts_target,
+            .optimize = opts_optimize,
+
+            .link_libc   = false,
+            .link_libcpp = false,
+
+            .strip =
+                opts_optimize == .fast  or
+                opts_optimize == .small
+        }),
+
+        .use_llvm = false,
+        .use_lld  = false
     });
 
     b.installArtifact(exe);

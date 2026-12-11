@@ -7,13 +7,14 @@
             "type": "lldb",
             "request": "launch",
 
-            "program": "${workspaceFolder}/zig-out/bin/${workspaceFolderBasename}.exe",
+            "program": "${workspaceFolder}/zig-out/bin/boomer_zig.exe",
             "args": [],
             "cwd": "${workspaceFolder}",
 
-            "preLaunchTask": "Build",
+            "console": "integratedTerminal",
+            "stopOnEntry": false,
 
-            "console": "integratedTerminal"
+            "preLaunchTask": "Build Debug"
         }
     ]
 }

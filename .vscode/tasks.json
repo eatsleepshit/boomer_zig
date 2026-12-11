@@ -2,7 +2,7 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Build",
+            "label": "Build Debug",
 
             "type": "shell",
 
@@ -19,8 +19,25 @@
             "group": {
                 "kind": "build",
                 "isDefault": true
+            },
+
+            "problemMatcher": "$zig",
+
+            "presentation": {
+                "clear": true,
+                "close": false,
+                "echo": true,
+                "panel": "shared",
+                "preserveTerminalName": true,
+                "reveal": "silent",
+                "revealProblems": "onProblem",
+                "showReuseMessage": false
             }
         },
+
+        { "label": "Build ReleaseSafe" ,   "type": "shell",   "command": "zig", "args": ["build", "-Dtarget=x86_64-windows-gnu", "-Doptimize=ReleaseSafe" ],   "group": { "kind": "build", "isDefault": false },   "problemMatcher": "$zig",   "presentation": { "clear": true, "close": false, "echo": true, "panel": "shared", "preserveTerminalName": true, "reveal": "silent", "revealProblems": "onProblem", "showReuseMessage": false } },
+        { "label": "Build ReleaseFast" ,   "type": "shell",   "command": "zig", "args": ["build", "-Dtarget=x86_64-windows-gnu", "-Doptimize=ReleaseFast" ],   "group": { "kind": "build", "isDefault": false },   "problemMatcher": "$zig",   "presentation": { "clear": true, "close": false, "echo": true, "panel": "shared", "preserveTerminalName": true, "reveal": "silent", "revealProblems": "onProblem", "showReuseMessage": false } },
+        { "label": "Build ReleaseSmall",   "type": "shell",   "command": "zig", "args": ["build", "-Dtarget=x86_64-windows-gnu", "-Doptimize=ReleaseSmall"],   "group": { "kind": "build", "isDefault": false },   "problemMatcher": "$zig",   "presentation": { "clear": true, "close": false, "echo": true, "panel": "shared", "preserveTerminalName": true, "reveal": "silent", "revealProblems": "onProblem", "showReuseMessage": false } },
 
         {
             "label": "Test",
@@ -32,6 +49,9 @@
                 "build",
                 "test",
 
+                "--summary",
+                "all",
+
                 "-Dtarget=x86_64-windows-gnu",
                 "-Doptimize=Debug",
 
@@ -41,6 +61,19 @@
             "group": {
                 "kind": "test",
                 "isDefault": true
+            },
+
+            "problemMatcher": "$zig",
+
+            "presentation": {
+                "clear": true,
+                "close": false,
+                "echo": true,
+                "panel": "shared",
+                "preserveTerminalName": true,
+                "reveal": "always",
+                "revealProblems": "onProblem",
+                "showReuseMessage": false
             }
         }
     ]
